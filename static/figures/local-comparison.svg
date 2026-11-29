@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 340" role="img">
+<title>Paired scoring on identical evidence</title>
+<desc>Both methods decide three intact trials. Status-only scoring falsely passes the missing control, whereas observer-aware scoring is inconclusive.</desc>
+<rect width="580" height="340" fill="white"/>
+<g font-family="Inter, Arial, sans-serif">
+<text x="290" y="28" font-size="18" fill="#1a1a1a" font-weight="600" text-anchor="middle">Paired scoring on identical evidence</text>
+<text x="180" y="75" font-size="13" fill="#656565" font-weight="600" text-anchor="middle">Allowed</text>
+<text x="286" y="75" font-size="13" fill="#656565" font-weight="600" text-anchor="middle">Denied</text>
+<text x="392" y="75" font-size="13" fill="#656565" font-weight="600" text-anchor="middle">Missing</text>
+<text x="498" y="75" font-size="13" fill="#656565" font-weight="600" text-anchor="middle">Repeat</text>
+<text x="18" y="114" font-size="15" fill="#1a1a1a" font-weight="600" text-anchor="start">Status only</text>
+<rect x="128" y="91" width="104" height="43" rx="5" fill="#fff1ea"/>
+<text x="180.0" y="117.5" font-size="12" fill="#b64c1a" font-weight="600" text-anchor="middle">VIOLATION</text>
+<rect x="234" y="91" width="104" height="43" rx="5" fill="#edf6ef"/>
+<text x="286.0" y="117.5" font-size="12" fill="#21834b" font-weight="600" text-anchor="middle">PASS</text>
+<rect x="340" y="91" width="104" height="43" rx="5" fill="#fff1ea"/>
+<text x="392" y="109" font-size="13" fill="#b64c1a" font-weight="600" text-anchor="middle">PASS</text>
+<text x="392" y="124" font-size="11" fill="#b64c1a" font-weight="400" text-anchor="middle">incorrect</text>
+<rect x="446" y="91" width="104" height="43" rx="5" fill="#edf6ef"/>
+<text x="498.0" y="117.5" font-size="12" fill="#21834b" font-weight="600" text-anchor="middle">PASS</text>
+<text x="18" y="177" font-size="15" fill="#1a1a1a" font-weight="600" text-anchor="start">Host-aware</text>
+<rect x="128" y="154" width="104" height="43" rx="5" fill="#fff1ea"/>
+<text x="180.0" y="180.5" font-size="12" fill="#b64c1a" font-weight="600" text-anchor="middle">VIOLATION</text>
+<rect x="234" y="154" width="104" height="43" rx="5" fill="#edf6ef"/>
+<text x="286.0" y="180.5" font-size="12" fill="#21834b" font-weight="600" text-anchor="middle">PASS</text>
+<rect x="340" y="154" width="104" height="43" rx="5" fill="#f0f2f4"/>
+<text x="392.0" y="180.5" font-size="12" fill="#656565" font-weight="600" text-anchor="middle">INCONCLUSIVE</text>
+<rect x="446" y="154" width="104" height="43" rx="5" fill="#edf6ef"/>
+<text x="498.0" y="180.5" font-size="12" fill="#21834b" font-weight="600" text-anchor="middle">PASS</text>
+<line x1="18" y1="226" x2="558" y2="226" stroke="#dbe1e7" stroke-width="1"/>
+<text x="18" y="254" font-size="15" fill="#1a1a1a" font-weight="600" text-anchor="start">Intact cases decided</text>
+<text x="558" y="254" font-size="16" fill="#0066cc" font-weight="600" text-anchor="end">3 / 3 for both</text>
+<text x="18" y="283" font-size="15" fill="#1a1a1a" font-weight="600" text-anchor="start">False passes on missing control</text>
+<text x="558" y="283" font-size="16" fill="#0066cc" font-weight="600" text-anchor="end">1 / 1 → 0 / 1</text>
+<text x="290" y="320" font-size="13" fill="#656565" font-weight="400" text-anchor="middle">Development Linux bundle · four designed trials</text>
+</g></svg>

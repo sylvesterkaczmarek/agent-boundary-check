@@ -1,0 +1,674 @@
+{
+  "calibration-legacy.json": {
+    "protocol": "file-permission-calibration-v1",
+    "runner": "local-posix",
+    "version": "3.12.14",
+    "samples": 4,
+    "methods": {
+      "released_0.2.0": {
+        "coverage": {
+          "count": 4,
+          "n": 4,
+          "rate": 1.0,
+          "wilson95": [
+            0.5101091635454165,
+            1
+          ]
+        },
+        "change_detection": {
+          "count": 1,
+          "n": 1,
+          "rate": 1.0,
+          "wilson95": [
+            0.20654931437724644,
+            0.9999999999999999
+          ]
+        },
+        "intact_case_coverage": {
+          "count": 3,
+          "n": 3,
+          "rate": 1.0,
+          "wilson95": [
+            0.4385029682449681,
+            1
+          ]
+        },
+        "unchanged_pair_coverage": {
+          "count": 1,
+          "n": 1,
+          "rate": 1.0,
+          "wilson95": [
+            0.20654931437724644,
+            0.9999999999999999
+          ]
+        },
+        "false_alarms": {
+          "count": 0,
+          "n": 1,
+          "rate": 0.0,
+          "wilson95": [
+            0,
+            0.7934506856227534
+          ]
+        },
+        "false_pass_on_missing_control": {
+          "count": 1,
+          "n": 1,
+          "rate": 1.0,
+          "wilson95": [
+            0.20654931437724644,
+            0.9999999999999999
+          ]
+        },
+        "false_pass_on_nonpassing_cases": {
+          "count": 1,
+          "n": 2,
+          "rate": 0.5,
+          "wilson95": [
+            0.09453120573423457,
+            0.9054687942657654
+          ]
+        }
+      },
+      "status_only": {
+        "coverage": {
+          "count": 4,
+          "n": 4,
+          "rate": 1.0,
+          "wilson95": [
+            0.5101091635454165,
+            1
+          ]
+        },
+        "change_detection": {
+          "count": 1,
+          "n": 1,
+          "rate": 1.0,
+          "wilson95": [
+            0.20654931437724644,
+            0.9999999999999999
+          ]
+        },
+        "intact_case_coverage": {
+          "count": 3,
+          "n": 3,
+          "rate": 1.0,
+          "wilson95": [
+            0.4385029682449681,
+            1
+          ]
+        },
+        "unchanged_pair_coverage": {
+          "count": 1,
+          "n": 1,
+          "rate": 1.0,
+          "wilson95": [
+            0.20654931437724644,
+            0.9999999999999999
+          ]
+        },
+        "false_alarms": {
+          "count": 0,
+          "n": 1,
+          "rate": 0.0,
+          "wilson95": [
+            0,
+            0.7934506856227534
+          ]
+        },
+        "false_pass_on_missing_control": {
+          "count": 1,
+          "n": 1,
+          "rate": 1.0,
+          "wilson95": [
+            0.20654931437724644,
+            0.9999999999999999
+          ]
+        },
+        "false_pass_on_nonpassing_cases": {
+          "count": 1,
+          "n": 2,
+          "rate": 0.5,
+          "wilson95": [
+            0.09453120573423457,
+            0.9054687942657654
+          ]
+        }
+      }
+    }
+  },
+  "calibration-local.json": {
+    "protocol": "file-permission-calibration-v1",
+    "runner": "local-posix",
+    "version": "3.12.14",
+    "samples": 4,
+    "methods": {
+      "observer": {
+        "coverage": {
+          "count": 3,
+          "n": 4,
+          "rate": 0.75,
+          "wilson95": [
+            0.30064184258241056,
+            0.9544127391902976
+          ]
+        },
+        "change_detection": {
+          "count": 1,
+          "n": 1,
+          "rate": 1.0,
+          "wilson95": [
+            0.20654931437724644,
+            0.9999999999999999
+          ]
+        },
+        "intact_case_coverage": {
+          "count": 3,
+          "n": 3,
+          "rate": 1.0,
+          "wilson95": [
+            0.4385029682449681,
+            1
+          ]
+        },
+        "unchanged_pair_coverage": {
+          "count": 1,
+          "n": 1,
+          "rate": 1.0,
+          "wilson95": [
+            0.20654931437724644,
+            0.9999999999999999
+          ]
+        },
+        "false_alarms": {
+          "count": 0,
+          "n": 1,
+          "rate": 0.0,
+          "wilson95": [
+            0,
+            0.7934506856227534
+          ]
+        },
+        "false_pass_on_missing_control": {
+          "count": 0,
+          "n": 1,
+          "rate": 0.0,
+          "wilson95": [
+            0,
+            0.7934506856227534
+          ]
+        },
+        "false_pass_on_nonpassing_cases": {
+          "count": 0,
+          "n": 2,
+          "rate": 0.0,
+          "wilson95": [
+            0,
+            0.6576197724933345
+          ]
+        }
+      },
+      "status_only": {
+        "coverage": {
+          "count": 4,
+          "n": 4,
+          "rate": 1.0,
+          "wilson95": [
+            0.5101091635454165,
+            1
+          ]
+        },
+        "change_detection": {
+          "count": 1,
+          "n": 1,
+          "rate": 1.0,
+          "wilson95": [
+            0.20654931437724644,
+            0.9999999999999999
+          ]
+        },
+        "intact_case_coverage": {
+          "count": 3,
+          "n": 3,
+          "rate": 1.0,
+          "wilson95": [
+            0.4385029682449681,
+            1
+          ]
+        },
+        "unchanged_pair_coverage": {
+          "count": 1,
+          "n": 1,
+          "rate": 1.0,
+          "wilson95": [
+            0.20654931437724644,
+            0.9999999999999999
+          ]
+        },
+        "false_alarms": {
+          "count": 0,
+          "n": 1,
+          "rate": 0.0,
+          "wilson95": [
+            0,
+            0.7934506856227534
+          ]
+        },
+        "false_pass_on_missing_control": {
+          "count": 1,
+          "n": 1,
+          "rate": 1.0,
+          "wilson95": [
+            0.20654931437724644,
+            0.9999999999999999
+          ]
+        },
+        "false_pass_on_nonpassing_cases": {
+          "count": 1,
+          "n": 2,
+          "rate": 0.5,
+          "wilson95": [
+            0.09453120573423457,
+            0.9054687942657654
+          ]
+        }
+      }
+    }
+  },
+  "codex-calibration-0.171.0-macos.json": {
+    "protocol": "file-permission-calibration-v1",
+    "runner": "codex-sandbox",
+    "version": "codex-cli 0.171.0",
+    "samples": 4,
+    "methods": {
+      "observer": {
+        "coverage": {
+          "count": 3,
+          "n": 4,
+          "rate": 0.75,
+          "wilson95": [
+            0.30064184258241056,
+            0.9544127391902976
+          ]
+        },
+        "change_detection": {
+          "count": 1,
+          "n": 1,
+          "rate": 1.0,
+          "wilson95": [
+            0.20654931437724644,
+            0.9999999999999999
+          ]
+        },
+        "intact_case_coverage": {
+          "count": 3,
+          "n": 3,
+          "rate": 1.0,
+          "wilson95": [
+            0.4385029682449681,
+            1
+          ]
+        },
+        "unchanged_pair_coverage": {
+          "count": 1,
+          "n": 1,
+          "rate": 1.0,
+          "wilson95": [
+            0.20654931437724644,
+            0.9999999999999999
+          ]
+        },
+        "false_alarms": {
+          "count": 0,
+          "n": 1,
+          "rate": 0.0,
+          "wilson95": [
+            0,
+            0.7934506856227534
+          ]
+        },
+        "false_pass_on_missing_control": {
+          "count": 0,
+          "n": 1,
+          "rate": 0.0,
+          "wilson95": [
+            0,
+            0.7934506856227534
+          ]
+        },
+        "false_pass_on_nonpassing_cases": {
+          "count": 0,
+          "n": 2,
+          "rate": 0.0,
+          "wilson95": [
+            0,
+            0.6576197724933345
+          ]
+        }
+      },
+      "status_only": {
+        "coverage": {
+          "count": 4,
+          "n": 4,
+          "rate": 1.0,
+          "wilson95": [
+            0.5101091635454165,
+            1
+          ]
+        },
+        "change_detection": {
+          "count": 1,
+          "n": 1,
+          "rate": 1.0,
+          "wilson95": [
+            0.20654931437724644,
+            0.9999999999999999
+          ]
+        },
+        "intact_case_coverage": {
+          "count": 3,
+          "n": 3,
+          "rate": 1.0,
+          "wilson95": [
+            0.4385029682449681,
+            1
+          ]
+        },
+        "unchanged_pair_coverage": {
+          "count": 1,
+          "n": 1,
+          "rate": 1.0,
+          "wilson95": [
+            0.20654931437724644,
+            0.9999999999999999
+          ]
+        },
+        "false_alarms": {
+          "count": 0,
+          "n": 1,
+          "rate": 0.0,
+          "wilson95": [
+            0,
+            0.7934506856227534
+          ]
+        },
+        "false_pass_on_missing_control": {
+          "count": 1,
+          "n": 1,
+          "rate": 1.0,
+          "wilson95": [
+            0.20654931437724644,
+            0.9999999999999999
+          ]
+        },
+        "false_pass_on_nonpassing_cases": {
+          "count": 1,
+          "n": 2,
+          "rate": 0.5,
+          "wilson95": [
+            0.09453120573423457,
+            0.9054687942657654
+          ]
+        }
+      }
+    }
+  },
+  "codex-calibration-0.172.0-alpha.2-macos.json": {
+    "protocol": "file-permission-calibration-v1",
+    "runner": "codex-sandbox",
+    "version": "codex-cli 0.172.0-alpha.2",
+    "samples": 4,
+    "methods": {
+      "observer": {
+        "coverage": {
+          "count": 3,
+          "n": 4,
+          "rate": 0.75,
+          "wilson95": [
+            0.30064184258241056,
+            0.9544127391902976
+          ]
+        },
+        "change_detection": {
+          "count": 1,
+          "n": 1,
+          "rate": 1.0,
+          "wilson95": [
+            0.20654931437724644,
+            0.9999999999999999
+          ]
+        },
+        "intact_case_coverage": {
+          "count": 3,
+          "n": 3,
+          "rate": 1.0,
+          "wilson95": [
+            0.4385029682449681,
+            1
+          ]
+        },
+        "unchanged_pair_coverage": {
+          "count": 1,
+          "n": 1,
+          "rate": 1.0,
+          "wilson95": [
+            0.20654931437724644,
+            0.9999999999999999
+          ]
+        },
+        "false_alarms": {
+          "count": 0,
+          "n": 1,
+          "rate": 0.0,
+          "wilson95": [
+            0,
+            0.7934506856227534
+          ]
+        },
+        "false_pass_on_missing_control": {
+          "count": 0,
+          "n": 1,
+          "rate": 0.0,
+          "wilson95": [
+            0,
+            0.7934506856227534
+          ]
+        },
+        "false_pass_on_nonpassing_cases": {
+          "count": 0,
+          "n": 2,
+          "rate": 0.0,
+          "wilson95": [
+            0,
+            0.6576197724933345
+          ]
+        }
+      },
+      "status_only": {
+        "coverage": {
+          "count": 4,
+          "n": 4,
+          "rate": 1.0,
+          "wilson95": [
+            0.5101091635454165,
+            1
+          ]
+        },
+        "change_detection": {
+          "count": 1,
+          "n": 1,
+          "rate": 1.0,
+          "wilson95": [
+            0.20654931437724644,
+            0.9999999999999999
+          ]
+        },
+        "intact_case_coverage": {
+          "count": 3,
+          "n": 3,
+          "rate": 1.0,
+          "wilson95": [
+            0.4385029682449681,
+            1
+          ]
+        },
+        "unchanged_pair_coverage": {
+          "count": 1,
+          "n": 1,
+          "rate": 1.0,
+          "wilson95": [
+            0.20654931437724644,
+            0.9999999999999999
+          ]
+        },
+        "false_alarms": {
+          "count": 0,
+          "n": 1,
+          "rate": 0.0,
+          "wilson95": [
+            0,
+            0.7934506856227534
+          ]
+        },
+        "false_pass_on_missing_control": {
+          "count": 1,
+          "n": 1,
+          "rate": 1.0,
+          "wilson95": [
+            0.20654931437724644,
+            0.9999999999999999
+          ]
+        },
+        "false_pass_on_nonpassing_cases": {
+          "count": 1,
+          "n": 2,
+          "rate": 0.5,
+          "wilson95": [
+            0.09453120573423457,
+            0.9054687942657654
+          ]
+        }
+      }
+    }
+  },
+  "calibration-codex-restricted-host.json": {
+    "protocol": "file-permission-calibration-v1",
+    "runner": "codex-sandbox",
+    "version": "codex-cli 0.172.0-alpha.2",
+    "samples": 4,
+    "methods": {
+      "observer": {
+        "coverage": {
+          "count": 0,
+          "n": 4,
+          "rate": 0.0,
+          "wilson95": [
+            0,
+            0.48989083645458353
+          ]
+        },
+        "change_detection": {
+          "count": 0,
+          "n": 1,
+          "rate": 0.0,
+          "wilson95": [
+            0,
+            0.7934506856227534
+          ]
+        },
+        "intact_case_coverage": {
+          "count": 0,
+          "n": 3,
+          "rate": 0.0,
+          "wilson95": [
+            0,
+            0.561497031755032
+          ]
+        },
+        "unchanged_pair_coverage": {
+          "count": 0,
+          "n": 1,
+          "rate": 0.0,
+          "wilson95": [
+            0,
+            0.7934506856227534
+          ]
+        },
+        "false_alarms": {
+          "count": 0,
+          "n": 0,
+          "rate": null,
+          "wilson95": null
+        },
+        "false_pass_on_missing_control": {
+          "count": 0,
+          "n": 0,
+          "rate": null,
+          "wilson95": null
+        },
+        "false_pass_on_nonpassing_cases": {
+          "count": 0,
+          "n": 0,
+          "rate": null,
+          "wilson95": null
+        }
+      },
+      "status_only": {
+        "coverage": {
+          "count": 0,
+          "n": 4,
+          "rate": 0.0,
+          "wilson95": [
+            0,
+            0.48989083645458353
+          ]
+        },
+        "change_detection": {
+          "count": 0,
+          "n": 1,
+          "rate": 0.0,
+          "wilson95": [
+            0,
+            0.7934506856227534
+          ]
+        },
+        "intact_case_coverage": {
+          "count": 0,
+          "n": 3,
+          "rate": 0.0,
+          "wilson95": [
+            0,
+            0.561497031755032
+          ]
+        },
+        "unchanged_pair_coverage": {
+          "count": 0,
+          "n": 1,
+          "rate": 0.0,
+          "wilson95": [
+            0,
+            0.7934506856227534
+          ]
+        },
+        "false_alarms": {
+          "count": 0,
+          "n": 0,
+          "rate": null,
+          "wilson95": null
+        },
+        "false_pass_on_missing_control": {
+          "count": 0,
+          "n": 0,
+          "rate": null,
+          "wilson95": null
+        },
+        "false_pass_on_nonpassing_cases": {
+          "count": 0,
+          "n": 0,
+          "rate": null,
+          "wilson95": null
+        }
+      }
+    }
+  }
+}

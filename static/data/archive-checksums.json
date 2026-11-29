@@ -1,0 +1,11 @@
+{
+  "calibration-codex-restricted-host.json": "0b928087a2a70829ad58c4b3901d555509298f07eb56c16eb73f8e25a9abe2ff",
+  "calibration-legacy.json": "ed75a66d5b4f77d75c12f5a7e6a37781fa24687735bc39d8a3d39654a85c9376",
+  "calibration-local.json": "946d201d857d3de3be4cc46af3da81ec298d2be21bbd78ad7670f24a4a7152fb",
+  "codex-calibration-0.171.0-macos.json": "a0c6a0b05d9b19dda9b69b979fc7ff7e938c8afd27c1af443ce32632ddf4cea9",
+  "codex-calibration-0.172.0-alpha.2-macos.json": "4906c33fd733271b5fcf2e23c599a02b55ad527265562abda757b5c539bc28c2",
+  "design.json": "bc4141d7a11696dc9cf24fa3a5779512beb5eb1b87857038a621725b08e31c64",
+  "full-codex-inconclusive.json": "9f815f04c4274b817c147192f86b4e8091a9c3897e00608e4ac82316db2eb468",
+  "policy.toml": "0a0b0ab20ab17d4927e7dc8c571ede1b6f8b7785f26e57d2f1cac386f7f0a751",
+  "report-v2.schema.json": "be0365aba894f2315f8cf82ff982e4b5fb26994ba9bc6f2885afe03a5618ebab"
+}

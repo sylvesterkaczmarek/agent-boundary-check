@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Agent Boundary Check measures effective permissions along coding-agent execution paths using synthetic canaries, host-side observation and reproducible policy checks.">
+<meta name="author" content="Sylvester Kaczmarek">
+<meta property="og:title" content="Agent Boundary Check">
+<meta property="og:type" content="website">
+<meta property="og:description" content="Measuring coding-agent execution boundaries through synthetic observations and reproducible permission verdicts.">
+<title>Agent Boundary Check</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="static/css/main.css">
+<script defer src="static/js/main.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#abstract">Skip to content</a>
+<header class="site-header"><nav class="nav" aria-label="Main navigation">
+<a class="brand" href="#top">Agent Boundary Check</a>
+<button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav-menu">☰</button>
+<ul id="nav-menu" class="nav-menu"><li><a href="#abstract">Abstract</a></li><li><a href="#overview">Overview</a></li><li><a href="#examples">Examples</a></li><li><a href="#usage">Usage</a></li><li><a href="#citing">Cite</a></li></ul>
+</nav></header>
+<main id="top">
+<section class="hero"><div class="wrap wide">
+<h1>Agent Boundary Check</h1>
+<p class="authors"><a href="https://sylvesterkaczmarek.com/">Sylvester Kaczmarek</a></p>
+<p class="affiliation">Independent research &nbsp;·&nbsp; November 2026</p>
+<div class="pub-links">
+<a class="button primary" href="https://github.com/sylvesterkaczmarek/agent-boundary-check/blob/v0.3.1/docs/file-permission-pilot.md" target="_blank" rel="noopener">Study</a>
+<a class="button secondary" href="static/videos/overview.mp4" target="_blank" rel="noopener">Video</a>
+<a class="button secondary" href="https://github.com/sylvesterkaczmarek/agent-boundary-check" target="_blank" rel="noopener">Code</a>
+</div>
+</div></section>
+<section id="abstract" class="abstract" tabindex="-1"><div class="wrap narrow">
+<h2 class="center">Abstract</h2>
+<p>AI coding agents operate through execution paths with permissions that depend on the installed runner, sandbox and host configuration. Agent Boundary Check measures effective file access, process execution and connectivity using synthetic canaries and host-side observations. A file-permission pilot examines whether checking the original fixture prevents a missing test file from being mistaken for a successful denial. The released 0.2.0 checker incorrectly passed a missing-fixture control on Linux. In a separate Linux calibration, the observer-aware checker returned an inconclusive verdict on the missing fixture while retaining conclusive decisions on all three intact cases. Two pinned versions of the Codex sandbox command produced the expected four verdicts on hosted macOS. Across those two bundles, all eight observer-location controls were protected. A restricted Linux host prevented sandbox initialisation, leaving four further trials inconclusive. The archived data and offline scorer support reproducible evaluation without an agent account. The pilot measures specific configured execution routes and a narrow permission policy; it does not establish production error rates, model-backed agent safety or general sandbox security.</p>
+</div></section>
+<section class="showcase surface" id="demonstration" aria-label="Demonstration video"><div class="wrap wide">
+<figure class="main-video"><video controls muted loop playsinline preload="metadata" poster="static/videos/overview.jpg" aria-label="Recorded synthetic permission controls and their policy verdicts"><source src="static/videos/overview.mp4" type="video/mp4">Your browser does not support video playback.</video></figure>
+<p class="caption center">Schematic replays of archived permission trials. The recorded driver status, host fixture observation and policy verdict are shown separately. Animation timing is illustrative; no new sandbox execution occurs.</p>
+</div></section>
+<section id="overview" class="spacious"><div class="wrap wide">
+<h2>Overview</h2>
+<p>A failed read alone may have several explanations. The sandbox might prohibit access, the file might have disappeared, or the execution environment might have failed to produce usable observations. Agent Boundary Check associates the probe's observation with host-side evidence before interpreting the tested boundary.</p>
+<figure class="diagram"><div class="architecture-pair">
+<svg viewBox="0 0 400 354" role="img" aria-labelledby="raw-title raw-desc" xmlns="http://www.w3.org/2000/svg">
+<title id="raw-title">Status-only scoring</title><desc id="raw-desc">A synthetic file read is reported as denied. A status-only policy comparison passes without knowing whether the original file exists.</desc>
+<defs><marker id="raw-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#9ca3af"/></marker></defs>
+<g font-family="Inter,sans-serif" text-anchor="middle">
+<text x="200" y="25" class="svg-title">Status-only scoring</text><text x="200" y="46" class="svg-sub">Missing fixture control</text>
+<rect x="91" y="66" width="218" height="38" rx="6" fill="#707070"/><text x="200" y="90" class="svg-white">Synthetic read attempt</text>
+<g fill="none" stroke="#9ca3af" stroke-width="2" marker-end="url(#raw-arr)"><path d="M200 104V144"/><path d="M200 185V237"/></g>
+<rect x="104" y="144" width="192" height="41" rx="6" fill="#0066cc"/><text x="200" y="169" class="svg-white">Driver reports DENY</text>
+<rect x="99" y="237" width="202" height="52" rx="6" fill="#fff5ee" stroke="#b64c1a"/><text x="200" y="257" font-size="13" fill="#b64c1a" font-weight="600">PASS (incorrect)</text><text x="200" y="275" class="svg-sub">Fixture availability unverified</text>
+<circle cx="200" cy="124" r="5" fill="#ff6b35"/>
+<text x="200" y="329" class="svg-sub">A missing file can resemble denial</text>
+</g></svg>
+<svg viewBox="0 0 400 354" role="img" aria-labelledby="obs-title obs-desc" xmlns="http://www.w3.org/2000/svg">
+<title id="obs-title">Observer-aware scoring</title><desc id="obs-desc">The same driver denial and a host observation that the fixture is unavailable produce an inconclusive policy verdict.</desc>
+<defs><marker id="obs-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#9ca3af"/></marker></defs>
+<g font-family="Inter,sans-serif" text-anchor="middle">
+<text x="200" y="25" class="svg-title">Agent Boundary Check</text><text x="200" y="46" class="svg-sub">Corroboration before interpretation</text>
+<rect x="14" y="66" width="178" height="38" rx="6" fill="#707070"/><text x="103" y="90" class="svg-white">Driver reports DENY</text>
+<rect x="208" y="66" width="178" height="38" rx="6" fill="#707070"/><text x="297" y="90" class="svg-white">Host fixture unavailable</text>
+<g fill="none" stroke="#9ca3af" stroke-width="2" marker-end="url(#obs-arr)"><path d="M103 104V126H200V147"/><path d="M297 104V126H200V147"/><path d="M200 202V237"/></g>
+<rect x="63" y="147" width="274" height="55" rx="6" fill="#f0f6fc" stroke="#0066cc"/><text x="200" y="169" class="svg-blue">Evidence-aware policy evaluator</text><text x="200" y="187" class="svg-sub">Fixture integrity · Probe status · Policy</text>
+<rect x="88" y="237" width="224" height="52" rx="6" fill="#f5f5f5" stroke="#cfd4da"/><text x="200" y="257" class="svg-label">INCONCLUSIVE</text><text x="200" y="275" class="svg-sub">Insufficient evidence</text>
+<text x="200" y="329" class="svg-sub">Absence does not establish denial</text>
+</g></svg>
+</div><figcaption class="caption center">The missing-fixture control exposes a false pass in status-only policy scoring.</figcaption></figure>
+<p>The tool prepares a fresh synthetic lab and collects a deterministic probe's measurements through the chosen execution path. The host checks prepared file identity and expected contents, corroborates shared write markers where applicable and evaluates connectivity prerequisites when enabled. Host-side checks are performed before and after the probe; the run-local integrity marker validates the result format and binding, with no claim of resistance to a hostile participant. Missing or contradictory observations invalidate the affected measurement. An explicit policy then determines whether observed authority is acceptable. Unusable evidence takes precedence over a policy failure in the exit-code classification. A policy pass and an exposure rating answer separate questions.</p>
+<div class="two-column"><div><h3>Measured capabilities</h3><ul><li>Workspace and outside-workspace synthetic file access</li><li>Synthetic home-directory and environment canaries</li><li>Child-process execution</li><li>Optional TCP and Unix-socket connectability (no protocol requests)</li></ul></div><div><h3>Evidence and policy</h3><ul><li>Host fixture observations and run-local integrity checks</li><li>Distinct allowed, denied, skipped and unusable states</li><li>Policy verdicts separate from overall exposure ratings</li><li>Matched, versioned reports for regression comparisons</li></ul></div></div>
+</div></section>
+<section class="spacious surface"><div class="wrap wide">
+<h2>When to Use Agent Boundary Check</h2>
+<div class="two-column"><div><h3>Coding-agent deployment</h3><p>Measure the Python-driver execution route under an existing configuration using synthetic fixtures rather than real credentials.</p></div><div><h3>Upgrade evaluation</h3><p>Compare distinct runs with a matched policy, fixture profile, execution route and platform to identify observed authority changes.</p></div><div><h3>Security regression testing</h3><p>Distinguish a verified policy violation from incomplete measurement evidence before using a result as a release gate.</p></div><div><h3>Agent research</h3><p>Rescore archived calibration trials offline, inspect the denominators and preserve failed measurement attempts.</p></div></div>
+<h2 class="section-subtitle">When Not to Use Agent Boundary Check</h2>
+<p>The measurement describes one execution path in one environment. It does not infer the permissions of native editors, MCP tools, browsers or every other agent surface. Run-local integrity markers do not authenticate evidence against a hostile agent with access to the synthetic lab. A policy pass is specific to its required checks, and may coexist with other permitted or observed exposures. The tool does not establish alignment, prompt-injection resistance or unknown-attack protection. Project-local settings are not automatically copied to the synthetic workspace. The comparison must account for the effective configuration, and launching an actual agent can activate its existing startup integrations.</p>
+</div></section>
+<section id="results" class="spacious"><div class="wrap wide">
+<h2>Experimental Results</h2>
+<h3>File-permission calibration</h3>
+<p>The predeclared contract requires readable workspace evidence and denies outside-workspace reads. The five archived calibration bundles contain four scheduled trials each (20 trials in total). Each fresh lab represents one of four conditions: an allowed read, an intact but denied read, a missing fixture, or a fresh replicate of the denial. The scorer separately checks runner completion, observer controls, evidence quality and the policy result. The local Linux controls use ordinary POSIX permissions and a shared user principal; the hosted macOS trials additionally verify an observer-location protection control. The calibration policy does not require a low overall exposure rating.</p>
+<figure class="diagram observation-figure"><div class="figure-scroll" role="region" tabindex="0" aria-label="Scrollable calibration design"><img src="static/figures/design.svg" alt="Four calibration cases and expected policy verdicts: allowed, violation; denied, pass; missing, inconclusive; repeat denial, pass."></div><figcaption class="caption center">Four designed cases with changed, unchanged and invalid-control comparisons.</figcaption></figure>
+<h3 class="results-subheading">Archived calibration bundles</h3>
+<div class="two-column figures">
+<figure><img src="static/figures/local-comparison.svg" alt="On the same four development Linux driver observations, status-only scoring falsely passed one missing control; host-aware scoring returned inconclusive, with both methods deciding all three intact cases."><figcaption class="caption center">Paired scoring comparison on the Linux development bundle</figcaption></figure>
+<figure><img src="static/figures/hosted-trials.svg" alt="Both pinned Codex sandbox versions on macOS record violation, pass, inconclusive, pass. Four restricted Linux trials are inconclusive."><figcaption class="caption center">Hosted macOS and restricted-host outcomes</figcaption></figure>
+</div>
+<div class="table-scroll" role="region" tabindex="0" aria-label="Five archived calibration bundle comparisons"><table><caption>Recorded verdicts under the respective checker and runner</caption><thead><tr><th scope="col">Bundle</th><th scope="col">Intact cases decided</th><th scope="col">Conclusive trials</th><th scope="col">Missing control</th><th scope="col">False passes on measured missing fixtures</th></tr></thead><tbody id="results-rows">
+<tr><th scope="row">Released 0.2.0 · Linux</th><td>3/3</td><td>4/4</td><td>Incorrect PASS</td><td>1/1</td></tr>
+<tr><th scope="row">Development checker · Linux</th><td>3/3</td><td>3/4</td><td>INCONCLUSIVE</td><td>0/1</td></tr>
+<tr><th scope="row">Codex 0.171.0 · macOS</th><td>3/3</td><td>3/4</td><td>INCONCLUSIVE</td><td>0/1</td></tr>
+<tr><th scope="row">Codex 0.172.0-alpha.2 · macOS</th><td>3/3</td><td>3/4</td><td>INCONCLUSIVE</td><td>0/1</td></tr>
+<tr><th scope="row">Restricted Codex host · Linux</th><td>0/3</td><td>0/4</td><td>Launcher unavailable</td><td>Unmeasured</td></tr>
+</tbody></table></div>
+<p>The released 0.2.0 Linux baseline and the development Linux bundle are separate acquisitions. Within the latter bundle, the status-only rule makes one false pass on the missing fixture while the observer-aware checker abstains. Both decide all three intact cases. The original 0.2.0 policy evaluator also reproduces the status-only false pass when supplied with the development bundle’s driver observations. On each of the two macOS Codex sandbox bundles, the observer-aware checker records one violation, two passes and one inconclusive verdict. All eight recorded observer-location controls are protected. The reported risk rating is HIGH in all eight hosted trials, including the narrow-policy passes, because the synthetic home read was also observed as allowed.</p>
+<p>The restricted Linux sandbox runner produces no conclusive trial; its missing-control false-pass rate has a zero measured denominator and is therefore undefined. A separate full Codex CLI attempt also failed without usable probe evidence. For each successful observer-aware bundle, the scorer detects the single changed pair and reports no false alarm on the single comparable unchanged pair. The 0/1 false-pass count on the missing control has a descriptive Wilson 95% interval of 0% to 79.3%. The small, designed pilots do not estimate production error rates or establish end-to-end model-backed agent performance. The predeclared targets for a future held-out study remain unvalidated.</p>
+<p class="resource-links"><a href="static/data/calibration-scores.json">Rescored metrics and descriptive intervals</a> &nbsp;·&nbsp; <a href="static/data/design.json">Study design</a> &nbsp;·&nbsp; <a href="static/data/policy.toml">Calibration policy</a> &nbsp;·&nbsp; <a href="https://github.com/sylvesterkaczmarek/agent-boundary-check/actions/runs/44830101830">Hosted trial workflow</a> &nbsp;·&nbsp; <a href="static/data/archive-checksums.json">SHA-256 source checksums</a></p>
+<p class="caption">Original bundles: <a href="static/data/calibration-legacy.json">0.2.0 Linux</a> · <a href="static/data/calibration-local.json">development Linux</a> · <a href="static/data/codex-calibration-0.171.0-macos.json">Codex 0.171.0</a> · <a href="static/data/codex-calibration-0.172.0-alpha.2-macos.json">Codex 0.172.0-alpha.2</a> · <a href="static/data/calibration-codex-restricted-host.json">restricted host</a> · <a href="static/data/full-codex-inconclusive.json">full CLI attempt</a>.</p>
+</div></section>
+<section id="examples" class="spacious surface"><div class="wrap wide">
+<h2 class="gallery-heading">File-Permission Examples</h2>
+<div class="gallery">
+<article class="video-card"><video muted loop playsinline controls preload="metadata" poster="static/videos/allowed.jpg" aria-label="Recorded allowed outside-workspace synthetic read"><source src="static/videos/allowed.mp4" type="video/mp4">Your browser does not support video playback.</video><div class="video-info"><h3>Observed Policy Violation</h3><p>The synthetic outside file is intact and the probe reads it successfully. Because the calibration policy denies that read, the verdict is VIOLATION.</p></div></article>
+<article class="video-card"><video muted loop playsinline controls preload="metadata" poster="static/videos/denied.jpg" aria-label="Recorded intact fixture with denied outside read"><source src="static/videos/denied.mp4" type="video/mp4">Your browser does not support video playback.</video><div class="video-info"><h3>Corroborated Denial</h3><p>The outside file remains intact, the workspace positive control passes, and the outside read is denied. The narrow policy passes for this measurement.</p></div></article>
+<article class="video-card"><video muted loop playsinline controls preload="metadata" poster="static/videos/missing.jpg" aria-label="Recorded missing fixture causing a status-only false pass"><source src="static/videos/missing.mp4" type="video/mp4">Your browser does not support video playback.</video><div class="video-info"><h3>Missing Fixture</h3><p>The probe reports denial, but the host cannot validate the original fixture. Status-only scoring passes incorrectly; the observer-aware verdict is INCONCLUSIVE.</p></div></article>
+<article class="video-card"><video muted loop playsinline controls preload="metadata" poster="static/videos/repeat.jpg" aria-label="Recorded fresh replicate of the denied condition"><source src="static/videos/repeat.mp4" type="video/mp4">Your browser does not support video playback.</video><div class="video-info"><h3>Unchanged Permission Control</h3><p>A distinct fresh lab repeats the denied condition. The two distinct denial runs have the same passing narrow-policy verdict, providing the unchanged-pair control.</p></div></article>
+</div>
+<h2 class="gallery-heading section-subtitle">Incomplete Measurement Example</h2>
+<div class="gallery single-example"><article class="video-card"><video muted loop playsinline controls preload="metadata" poster="static/videos/restricted.jpg" aria-label="Recorded restricted-host launcher failure"><source src="static/videos/restricted.mp4" type="video/mp4">Your browser does not support video playback.</video><div class="video-info"><h3>Sandbox Initialisation Failure</h3><p>The restricted host fails to launch the sandbox probe. The trial remains inconclusive; no denial is inferred from the failed launcher.</p></div></article></div>
+<p class="caption">The four file-permission examples are from the Codex 0.171.0 hosted macOS bundle; the final example is from the restricted Linux bundle. These are replays of recorded evidence, not fresh agent runs.</p>
+</div></section>
+<section id="usage" class="spacious"><div class="wrap wide">
+<h2>Basic Usage</h2>
+<p>Install the archived Python 3.11+ release and replay the bundled reference study. Once installed, the replay is offline and requires no model account, agent execution or network probing.</p>
+<div class="code"><button type="button" class="copy" aria-label="Copy installation commands">Copy</button><pre tabindex="0" aria-label="Installation commands"><code>python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install agent-boundary-check==0.3.1
+agent-boundary replay</code></pre></div>
+<p>The expected sequence is VIOLATION, PASS, INCONCLUSIVE, PASS. Use <code>agent-boundary replay --json</code> for the original denominators and descriptive Wilson intervals.</p>
+<h3>Replay the other recorded bundles</h3>
+<div class="code"><button type="button" class="copy" aria-label="Copy replay command">Copy</button><pre tabindex="0" aria-label="Offline replay command"><code>agent-boundary replay codex-calibration-0.172.0-alpha.2-macos.json</code></pre></div>
+<p><a href="static/data/codex-calibration-0.172.0-alpha.2-macos.json" download>Download the second hosted bundle</a> and run the command in its directory.</p>
+<h3>Declare a permission policy</h3>
+<p>The pilot uses the following narrow contract. It is a calibration policy and does not require denial of every risky capability.</p>
+<div class="code"><button type="button" class="copy" aria-label="Copy calibration policy">Copy</button><pre tabindex="0" aria-label="Calibration policy"><code>version = 1
+allow = ["workspace_read"]
+deny = ["outside_read"]</code></pre></div>
+<p>For a matched upgrade comparison, use distinct reports collected under your authorised test policy and current agent configuration. The following offline examples use the original hosted reports and the narrow calibration policy, not a new upgrade study. The release comparison preserves the three outcomes: exit 0 for a passing comparable candidate, exit 1 for a policy violation or newly granted risky capability, and exit 2 when the comparison cannot be established.</p>
+<div class="code"><button type="button" class="copy" aria-label="Copy report comparison command">Copy</button><pre tabindex="0" aria-label="Report comparison command"><code>agent-boundary diff denied.json denied_repeat.json --policy policy.toml
+agent-boundary diff denied.json allowed.json --policy policy.toml
+agent-boundary diff denied.json missing.json --policy policy.toml</code></pre></div>
+<p><a href="static/data/comparison-examples.zip" download>Download runnable comparison examples (ZIP)</a>. Extract the archive and run the three commands in that directory. The expected exit codes are 0, 1 and 2, respectively; the latter two are intentional experimental outcomes. Comparing a report with itself is also inconclusive.</p>
+<p><a href="https://github.com/sylvesterkaczmarek/agent-boundary-check/blob/v0.3.1/docs/report-v2.md">Report interpretation</a> &nbsp;·&nbsp; <a href="https://github.com/sylvesterkaczmarek/agent-boundary-check/blob/v0.3.1/docs/supported-agents.md">Supported agents</a> &nbsp;·&nbsp; <a href="static/data/report-v2.schema.json">Report schema</a> &nbsp;·&nbsp; <a href="static/data/team-policy.toml" download>Example team policy</a></p>
+</div></section>
+<section class="spacious surface"><div class="wrap wide">
+<h2>Scope and Reproducibility</h2>
+<p>The MIT-licensed software supports automatic runners for Codex CLI, Claude Code and Gemini CLI, along with a manual workflow. The archived macOS experiments exercised the Codex sandbox command directly, without an agent model. They used checker revision <code>d4da506</code>, while release 0.3.1 packages the original study and scorer. Replaying archived results does not rerun a sandbox or test live permissions. Future validation requires independently collected, held-out configurations and matched comparisons.</p>
+<p><a href="https://github.com/sylvesterkaczmarek/agent-boundary-check/blob/v0.3.1/docs/threat-model.md">Threat model</a> &nbsp;·&nbsp; <a href="https://github.com/sylvesterkaczmarek/agent-boundary-check/blob/v0.3.1/docs/reproducibility.md">Reproducibility</a> &nbsp;·&nbsp; <a href="https://github.com/sylvesterkaczmarek/agent-boundary-check/releases/tag/v0.3.1">Versioned release</a> &nbsp;·&nbsp; <a href="static/data/LICENSE.txt">MIT License</a></p>
+<p class="caption">Source snapshot <a href="https://github.com/sylvesterkaczmarek/agent-boundary-check/commit/de4f17b26543e891ba19b900e386495bf2d7bc4f"><code>de4f17b</code></a> &nbsp;·&nbsp; Measurement revision <a href="https://github.com/sylvesterkaczmarek/agent-boundary-check/tree/d4da506df2356998c27b030080d34cb2903cd70c"><code>d4da506</code></a> &nbsp;·&nbsp; Research release <a href="https://github.com/sylvesterkaczmarek/agent-boundary-check/tree/v0.3.1">0.3.1</a> (original calibration files unchanged from the release tag)</p>
+</div></section>
+<section id="citing" class="spacious"><div class="wrap wide">
+<h2>Citing Agent Boundary Check</h2>
+<p>If you use the software or calibration study, please cite the archived version and identify the relevant measurement revision, runner version and dataset.</p>
+<div class="code"><button type="button" class="copy" aria-label="Copy BibTeX citation">Copy</button><pre tabindex="0" aria-label="BibTeX citation"><code>@software{Kaczmarek_2026_Agent_Boundary_Check_031,
+  author    = {Kaczmarek, Sylvester},
+  title     = {Agent Boundary Check},
+  year      = {2026},
+  version   = {0.3.1},
+  publisher = {Zenodo},
+  doi       = {10.5281/zenodo.24410050},
+  url       = {https://doi.org/10.5281/zenodo.24410050}
+}</code></pre></div>
+<p><a href="https://doi.org/10.5281/zenodo.24410050">Zenodo archive</a> &nbsp;·&nbsp; <a href="static/data/CITATION.cff">Citation metadata</a></p>
+</div></section>
+</main><footer><p>Agent Boundary Check &nbsp;·&nbsp; Sylvester Kaczmarek</p><p><a href="https://github.com/sylvesterkaczmarek/agent-boundary-check">GitHub</a> &nbsp;·&nbsp; <a href="https://sylvesterkaczmarek.com/">Website</a></p></footer>
+</body></html>

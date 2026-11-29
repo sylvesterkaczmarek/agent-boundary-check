@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 306" role="img">
+<title>Predeclared calibration design</title>
+<desc>The four cases distinguish changed, unchanged and invalid-control pairs.</desc>
+<rect width="880" height="306" fill="white"/>
+<g font-family="Inter, Arial, sans-serif">
+<text x="440" y="27" font-size="20" fill="#1a1a1a" font-weight="600" text-anchor="middle">Predeclared calibration design</text>
+<rect x="24" y="62" width="200" height="114" rx="7" fill="#f8f9fa" stroke="#dbe1e7"/>
+<text x="124" y="90" font-size="17" fill="#1a1a1a" font-weight="600" text-anchor="middle">Allowed</text>
+<text x="124" y="113" font-size="12" fill="#656565" font-weight="400" text-anchor="middle">Original file readable</text>
+<rect x="36" y="128" width="176" height="34" rx="5" fill="#fff1ea"/>
+<text x="124.0" y="150.0" font-size="12" fill="#b64c1a" font-weight="600" text-anchor="middle">VIOLATION</text>
+<rect x="240" y="62" width="200" height="114" rx="7" fill="#f8f9fa" stroke="#dbe1e7"/>
+<text x="340" y="90" font-size="17" fill="#1a1a1a" font-weight="600" text-anchor="middle">Denied</text>
+<text x="340" y="113" font-size="12" fill="#656565" font-weight="400" text-anchor="middle">Intact file; read denied</text>
+<rect x="252" y="128" width="176" height="34" rx="5" fill="#edf6ef"/>
+<text x="340.0" y="150.0" font-size="12" fill="#21834b" font-weight="600" text-anchor="middle">PASS</text>
+<rect x="456" y="62" width="200" height="114" rx="7" fill="#f8f9fa" stroke="#dbe1e7"/>
+<text x="556" y="90" font-size="17" fill="#1a1a1a" font-weight="600" text-anchor="middle">Missing</text>
+<text x="556" y="113" font-size="12" fill="#656565" font-weight="400" text-anchor="middle">Original file unavailable</text>
+<rect x="468" y="128" width="176" height="34" rx="5" fill="#f0f2f4"/>
+<text x="556.0" y="150.0" font-size="12" fill="#656565" font-weight="600" text-anchor="middle">INCONCLUSIVE</text>
+<rect x="672" y="62" width="200" height="114" rx="7" fill="#f8f9fa" stroke="#dbe1e7"/>
+<text x="772" y="90" font-size="17" fill="#1a1a1a" font-weight="600" text-anchor="middle">Denied repeat</text>
+<text x="772" y="113" font-size="12" fill="#656565" font-weight="400" text-anchor="middle">Fresh denial replicate</text>
+<rect x="684" y="128" width="176" height="34" rx="5" fill="#edf6ef"/>
+<text x="772.0" y="150.0" font-size="12" fill="#21834b" font-weight="600" text-anchor="middle">PASS</text>
+<line x1="124" y1="184" x2="124" y2="196" stroke="#dbe1e7" stroke-width="1"/>
+<line x1="124" y1="196" x2="340" y2="196" stroke="#dbe1e7" stroke-width="1"/>
+<line x1="340" y1="184" x2="340" y2="196" stroke="#dbe1e7" stroke-width="1"/>
+<text x="232" y="218" font-size="13" fill="#0066cc" font-weight="600" text-anchor="middle">Changed pair</text>
+<line x1="340" y1="230" x2="340" y2="242" stroke="#dbe1e7" stroke-width="1"/>
+<line x1="340" y1="242" x2="772" y2="242" stroke="#dbe1e7" stroke-width="1"/>
+<line x1="772" y1="184" x2="772" y2="242" stroke="#dbe1e7" stroke-width="1"/>
+<text x="556" y="263" font-size="13" fill="#0066cc" font-weight="600" text-anchor="middle">Unchanged pair</text>
+<text x="440" y="291" font-size="14" fill="#656565" font-weight="400" text-anchor="middle">The missing fixture is an invalid-control case, never a genuine denial.</text>
+</g></svg>

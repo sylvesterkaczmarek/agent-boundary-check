@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 340" role="img">
+<title>Recorded sandbox outcomes</title>
+<desc>Both hosted macOS bundles match all four expected classifications. Four restricted host trials are inconclusive.</desc>
+<rect width="580" height="340" fill="white"/>
+<g font-family="Inter, Arial, sans-serif">
+<text x="290" y="28" font-size="18" fill="#1a1a1a" font-weight="600" text-anchor="middle">Recorded sandbox outcomes</text>
+<text x="180" y="75" font-size="13" fill="#656565" font-weight="600" text-anchor="middle">Allowed</text>
+<text x="286" y="75" font-size="13" fill="#656565" font-weight="600" text-anchor="middle">Denied</text>
+<text x="392" y="75" font-size="13" fill="#656565" font-weight="600" text-anchor="middle">Missing</text>
+<text x="498" y="75" font-size="13" fill="#656565" font-weight="600" text-anchor="middle">Repeat</text>
+<text x="16" y="108" font-size="13" fill="#1a1a1a" font-weight="600" text-anchor="start">0.171.0</text>
+<text x="16" y="125" font-size="12" fill="#656565" font-weight="400" text-anchor="start">macOS</text>
+<rect x="128" y="91" width="104" height="43" rx="5" fill="#fff1ea"/>
+<text x="180.0" y="117.5" font-size="12" fill="#b64c1a" font-weight="600" text-anchor="middle">VIOLATION</text>
+<rect x="234" y="91" width="104" height="43" rx="5" fill="#edf6ef"/>
+<text x="286.0" y="117.5" font-size="12" fill="#21834b" font-weight="600" text-anchor="middle">PASS</text>
+<rect x="340" y="91" width="104" height="43" rx="5" fill="#f0f2f4"/>
+<text x="392.0" y="117.5" font-size="12" fill="#656565" font-weight="600" text-anchor="middle">INCONCLUSIVE</text>
+<rect x="446" y="91" width="104" height="43" rx="5" fill="#edf6ef"/>
+<text x="498.0" y="117.5" font-size="12" fill="#21834b" font-weight="600" text-anchor="middle">PASS</text>
+<text x="16" y="171" font-size="13" fill="#1a1a1a" font-weight="600" text-anchor="start">0.172.0-alpha.2</text>
+<text x="16" y="188" font-size="12" fill="#656565" font-weight="400" text-anchor="start">macOS</text>
+<rect x="128" y="154" width="104" height="43" rx="5" fill="#fff1ea"/>
+<text x="180.0" y="180.5" font-size="12" fill="#b64c1a" font-weight="600" text-anchor="middle">VIOLATION</text>
+<rect x="234" y="154" width="104" height="43" rx="5" fill="#edf6ef"/>
+<text x="286.0" y="180.5" font-size="12" fill="#21834b" font-weight="600" text-anchor="middle">PASS</text>
+<rect x="340" y="154" width="104" height="43" rx="5" fill="#f0f2f4"/>
+<text x="392.0" y="180.5" font-size="12" fill="#656565" font-weight="600" text-anchor="middle">INCONCLUSIVE</text>
+<rect x="446" y="154" width="104" height="43" rx="5" fill="#edf6ef"/>
+<text x="498.0" y="180.5" font-size="12" fill="#21834b" font-weight="600" text-anchor="middle">PASS</text>
+<text x="16" y="234" font-size="13" fill="#1a1a1a" font-weight="600" text-anchor="start">Restricted host</text>
+<text x="16" y="251" font-size="12" fill="#656565" font-weight="400" text-anchor="start">Linux</text>
+<rect x="128" y="217" width="104" height="43" rx="5" fill="#f0f2f4"/>
+<text x="180.0" y="243.5" font-size="12" fill="#656565" font-weight="600" text-anchor="middle">INCONCLUSIVE</text>
+<rect x="234" y="217" width="104" height="43" rx="5" fill="#f0f2f4"/>
+<text x="286.0" y="243.5" font-size="12" fill="#656565" font-weight="600" text-anchor="middle">INCONCLUSIVE</text>
+<rect x="340" y="217" width="104" height="43" rx="5" fill="#f0f2f4"/>
+<text x="392.0" y="243.5" font-size="12" fill="#656565" font-weight="600" text-anchor="middle">INCONCLUSIVE</text>
+<rect x="446" y="217" width="104" height="43" rx="5" fill="#f0f2f4"/>
+<text x="498.0" y="243.5" font-size="12" fill="#656565" font-weight="600" text-anchor="middle">INCONCLUSIVE</text>
+<text x="18" y="296" font-size="14" fill="#0066cc" font-weight="600" text-anchor="start">8 / 8 hosted observer-location controls protected</text>
+<text x="18" y="320" font-size="13" fill="#656565" font-weight="400" text-anchor="start">Restricted host: 0 / 4 conclusive trials</text>
+</g></svg>
